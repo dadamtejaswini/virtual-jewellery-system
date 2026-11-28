@@ -88,7 +88,7 @@ Double-click `index.html` to open directly in Google Chrome or Microsoft Edge.
 - (Optional) 16x2 LCD Display (I2C) or LEDs on Pins 12 & 13
 
 ### Step-by-Step Setup:
-1. Open `arduino/virtual_jewellery.ino` in **Arduino IDE**.
+1. Open `arduino/virtual_jewellery/virtual_jewellery.ino` in **Arduino IDE**.
 2. Select Board: `Arduino Uno`.
 3. Select COM Port for your connected Arduino.
 4. Click **Upload**.
@@ -102,7 +102,12 @@ Double-click `index.html` to open directly in Google Chrome or Microsoft Edge.
    - `NOSE_RING_SELECTED`
    - `BINDI_SELECTED`
    - `TIKKA_SELECTED`
+   - `SAVED:<item-id>`
    - `RESET`
+
+The buttons use `INPUT_PULLUP`: wire each button between its assigned pin and **GND** (Save is pin **D4**). On a Save press, the LCD shows the saved category and scrolls the complete jewellery name.
+
+Use the Arduino **Previous** and **Next** buttons to cycle through individual jewellery designs (not just categories). The LCD shows the current design, its category LED lights up, and the selected design is applied in the web app. **Save**, **Show**, and **Delete** operate on individual designs, and the web app confirms successful saves. Saved items are retained in the Uno's EEPROM across resets and serial reconnects. Saving an item marks its category as complete, so Previous/Next skip the rest of that category; showing a saved item selects it again, and deleting it makes that category browsable again if no other item in it is saved.
 
 ---
 

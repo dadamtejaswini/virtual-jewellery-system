@@ -151,6 +151,19 @@ document.addEventListener("DOMContentLoaded", () => {
       saveCurrentDesignFromHardware();
       return;
     }
+
+    if (cmd.startsWith("SAVED:")) {
+      const itemId = cmd.substring(6).trim();
+      const item = jewelleryCatalog.find(j => j.id.toUpperCase() === itemId);
+      if (!item) {
+        console.warn("Unknown saved Arduino jewellery item:", itemId);
+        return;
+      }
+
+      showToast(`Saved ${item.name}`, "success");
+      return;
+    }
+
     if (cmd.startsWith("SHOW_SAVED:")) {
     const item = cmd.substring(11);
     showToast(`Showing saved jewellery: ${item}`, "success");
@@ -169,28 +182,16 @@ if (cmd === "NO_SAVED_ITEMS") {
 }
 
     if (cmd.startsWith("ITEM:")) {
-      const category = cmd.substring(5).trim().toLowerCase();
-      const categoryMap = {
-        "necklace": "necklace",
-        "earrings": "earrings",
-        "nose-ring": "noseRing",
-        "bindi": "bindi",
-        "tikka": "tikka"
-      };
-
-      const jewelleryType = categoryMap[category];
-      if (!jewelleryType) {
-        console.warn("Unknown Arduino category:", category);
-        return;
-      }
-
-      const item = jewelleryCatalog.find(j => j.type === jewelleryType);
+      const itemId = cmd.substring(5).trim();
+      const item = jewelleryCatalog.find(j => j.id.toUpperCase() === itemId);
       if (!item) {
-        console.warn("No catalogue item found for:", jewelleryType);
+        console.warn("Unknown Arduino jewellery item:", itemId);
         return;
       }
 
-      applyItemSelection(item.id);
+      if (selectedJewelleryState[item.type]?.id !== item.id) {
+        applyItemSelection(item.id);
+      }
       console.log("Arduino selected:", item.name);
     }
   };
