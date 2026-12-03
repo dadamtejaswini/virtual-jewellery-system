@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA | Virtual Jewelry Try-On</title>
+  <meta name="description" content="AURA Virtual Jewelry Try-On System with Real-Time Camera Face Tracking, Canvas AR Overlay, and Arduino USB Display output.">
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
+
+  <!-- Google Fonts: Cinzel (Luxury Heading), Cormorant Garamond (Editorial Serif) & Outfit (Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=lcd-save-delete-v44-20261203-2000">
+  <link rel="stylesheet" href="css/responsive.css?v=lcd-save-delete-v44-20261203-2000">
+
+  <!-- MediaPipe FaceMesh & Selfie Segmentation CDN Dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">
+        <img src="assets/logo.jpg" alt="AURA Virtual Jewelry Try-On Logo" class="brand-logo-img">
+      </div>
+      <div class="brand-title">
+        <h1>AURA</h1>
+        <p>Virtual Jewelry Try-On Studio</p>
+      </div>
+    </div>
+
+    <!-- Live Status Pills Bar -->
+    <div class="status-bar">
+      <div class="status-pill" id="pill-camera">
+        <span class="status-dot" id="dot-camera-status"></span>
+        <span id="txt-camera-status">Camera: Off</span>
+      </div>
+
+      <div class="status-pill" id="pill-face">
+        <span class="status-dot" id="dot-face-status"></span>
+        <span id="txt-face-status">Face: Off</span>
+      </div>
+
+      <div class="status-pill" id="pill-arduino">
+        <span class="status-dot" id="dot-arduino-status"></span>
+        <span id="txt-arduino-status">Arduino: Disconnected</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <main class="main-container">
+
+    <!-- Left Column: Camera Stage -->
+    <section class="viewport-section">
+      <!-- Camera Card -->
+      <div class="camera-card">
+        <div class="camera-header">
+          <div class="camera-header-title">
+            <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 7l-7 5 7 5V7z"></path>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>Live Try-On Studio</span>
+          </div>
+          <div class="camera-controls-inline">
+            <button id="btn-start-camera" class="btn btn-primary">Start Camera</button>
+            <button id="btn-connect-arduino" class="btn btn-secondary">Connect Arduino</button>
+          </div>
+        </div>
+
+        <!-- Camera Video & Canvas Stage -->
+        <div class="stage-wrapper" id="stage-wrapper">
+          <video id="camera-video" autoplay playsinline muted></video>
+          <canvas id="overlay-canvas"></canvas>
+
+          <!-- Top-Right Jewellery Details Overlay -->
+          <div class="jewellery-info-overlay hidden" id="jewellery-info-overlay" aria-live="polite"></div>
+
+          <!-- Off State Placeholder -->
+          <div class="camera-placeholder" id="camera-placeholder">
+            <div class="placeholder-emblem">
+              <img src="assets/logo.jpg" alt="" aria-hidden="true">
+            </div>
+            <div class="placeholder-text">
+              <h3>Virtual Try-On Mirror Ready</h3>
+              <p>Click <strong>Start Camera</strong> above to enable real-time facial tracking and preview AURA pieces effortlessly.</p>
+            </div>
+          </div>
+
+          <!-- Face Detection Target Frame -->
+          <div class="face-target-indicator" id="target-indicator"></div>
+        </div>
+
+        <!-- Camera Stage Footer Options -->
+        <div class="camera-footer">
+          <div class="toggle-group">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-debug-landmarks">
+              Show Facial Landmark Mesh
+            </label>
+          </div>
+          <div class="footer-hint">
+            <span class="privacy-dot"></span>
+            On-Device Processing • Privacy Preserved
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Jewellery Selection Sidebar -->
+    <section class="sidebar-section">
+      <!-- Catalog Selection Card -->
+      <div class="catalog-card">
+        <div class="catalog-title">
+          <span>Jewellery Collection</span>
+          <span class="catalog-subtitle">Select pieces to wear</span>
+        </div>
+
+        <!-- Category Tabs (Vertical-friendly 3x2 grid, no horizontal scrollbar) -->
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="all">All Jewels</button>
+          <button class="category-tab" data-category="necklace">Necklaces</button>
+          <button class="category-tab" data-category="earrings">Earrings</button>
+          <button class="category-tab" data-category="noseRing">Nose Rings</button>
+          <button class="category-tab" data-category="bindi">Bindi</button>
+          <button class="category-tab" data-category="saved">Saved</button>
+        </div>
+
+        <!-- Jewellery Items Grid (Vertical Scroll Only) -->
+        <div class="jewellery-grid" id="jewellery-grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Modules -->
+  <script src="js/jewellery.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/jewellery-positioning.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/camera.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/face-tracking.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/person-segmentation.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/renderer.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/serial.js?v=lcd-save-delete-v44-20261203-2000"></script>
+  <script src="js/app.js?v=lcd-save-delete-v44-20261203-2000"></script>
+</body>
+</html>

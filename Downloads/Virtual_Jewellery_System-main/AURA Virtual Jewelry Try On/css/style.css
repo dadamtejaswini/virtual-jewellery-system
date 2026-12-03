@@ -1,0 +1,819 @@
+/* ==========================================================================
+   AURA Virtual Jewelry Try-On - Core Stylesheet
+   Theme: Pearl Ivory, Champagne Gold & Royal Burgundy (Matched to AURA Crest)
+   ========================================================================== */
+
+:root {
+  --bg-primary: #faf6f0;
+  --bg-secondary: #f3ece1;
+  --bg-card: rgba(255, 253, 249, 0.94);
+  --bg-card-hover: #ffffff;
+  --bg-stage: #140d10;
+
+  --accent-gold: #c59b57;
+  --accent-gold-light: #e5ca93;
+  --accent-gold-dark: #9c7536;
+  --accent-gold-glow: rgba(197, 155, 87, 0.22);
+
+  --accent-burgundy: #7b1e32;
+  --accent-burgundy-light: #992a42;
+  --accent-burgundy-dark: #5c1323;
+  --accent-burgundy-soft: rgba(123, 30, 50, 0.08);
+
+  --text-primary: #24191d;
+  --text-secondary: #68585d;
+  --text-muted: #96878c;
+
+  --border-color: rgba(197, 155, 87, 0.28);
+  --border-strong: rgba(197, 155, 87, 0.55);
+
+  --status-connected: #15803d;
+  --status-disconnected: #be123c;
+  --status-warning: #d97706;
+
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-body: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+
+  --shadow-card: 0 14px 38px rgba(48, 28, 34, 0.07), 0 2px 8px rgba(197, 155, 87, 0.08);
+  --shadow-hover: 0 12px 26px rgba(123, 30, 50, 0.10), 0 4px 12px rgba(197, 155, 87, 0.16);
+
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(197, 155, 87, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(123, 30, 50, 0.06) 0%, transparent 38%),
+    radial-gradient(circle at 50% 95%, rgba(197, 155, 87, 0.10) 0%, transparent 45%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   App Header
+   ========================================================================== */
+
+.app-header {
+  background: rgba(255, 253, 249, 0.90);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 24px rgba(48, 28, 34, 0.05);
+  padding: 0.85rem 2.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 4px 16px rgba(197, 155, 87, 0.24);
+  background: #faf6f0;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-title h1 {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.1;
+  background: linear-gradient(125deg, var(--accent-burgundy) 0%, var(--accent-burgundy) 45%, var(--accent-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-title p {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold-dark);
+  margin-top: 0.2rem;
+}
+
+/* Header Status Pills */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: 0 2px 8px rgba(48, 28, 34, 0.04);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--status-disconnected);
+  box-shadow: 0 0 0 3px rgba(190, 18, 60, 0.12);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.status-dot.active {
+  background-color: var(--status-connected);
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.14);
+}
+
+.status-dot.warning {
+  background-color: var(--status-warning);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+/* ==========================================================================
+   Main Layout Grid
+   ========================================================================== */
+
+.main-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 410px;
+  gap: 1.5rem;
+  padding: 1.5rem 2.25rem 2rem;
+  max-width: 1520px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   Left Column: Camera View
+   ========================================================================== */
+
+.viewport-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.camera-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-header {
+  padding: 0.95rem 1.35rem;
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7f1 100%);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.camera-header-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-burgundy);
+}
+
+.header-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--accent-gold-dark);
+  flex-shrink: 0;
+}
+
+.camera-controls-inline {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Video Canvas Stage */
+.stage-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  margin: 1rem auto;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-stage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(197, 155, 87, 0.35);
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(36, 25, 29, 0.14);
+}
+
+.stage-wrapper.dark-backdrop {
+  background: linear-gradient(135deg, #111318, #3b3e45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+#camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scaleX(-1);
+}
+
+.stage-wrapper.dark-backdrop #camera-video {
+  opacity: 0;
+}
+
+.stage-wrapper.dark-backdrop .face-target-indicator {
+  display: none;
+}
+
+#overlay-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Top-Right Active Jewellery Info Card */
+.jewellery-info-overlay {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 170px;
+  max-width: 225px;
+}
+
+.jewellery-info-overlay.hidden {
+  display: none;
+}
+
+.jewellery-info-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(197, 155, 87, 0.6);
+  border-left: 3px solid var(--accent-gold);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  box-shadow: 0 4px 14px rgba(36, 25, 29, 0.12);
+  color: #24191d;
+  text-align: left;
+}
+
+.jewellery-info-name {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #24191d;
+  line-height: 1.25;
+}
+
+.jewellery-info-meta {
+  font-size: 0.74rem;
+  color: #6b4e26;
+  font-weight: 500;
+  margin-top: 0.15rem;
+  line-height: 1.35;
+}
+
+.jewellery-info-weight {
+  font-size: 0.72rem;
+  color: #5c5054;
+  margin-top: 0.1rem;
+}
+
+/* Placeholder Overlay when Camera Off */
+.camera-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(123, 30, 50, 0.22) 0%, transparent 55%),
+    radial-gradient(circle at center, #22151a 0%, #10090c 100%);
+  gap: 1.15rem;
+  color: #e6dce0;
+  text-align: center;
+  padding: 2rem;
+  z-index: 10;
+  transition: opacity var(--transition-normal);
+}
+
+.camera-placeholder.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.placeholder-emblem {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(229, 202, 147, 0.65);
+  box-shadow: 0 0 28px rgba(197, 155, 87, 0.32);
+  animation: pulse-glow 3.5s ease-in-out infinite alternate;
+}
+
+.placeholder-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes pulse-glow {
+  0% { transform: scale(1); box-shadow: 0 0 18px rgba(197, 155, 87, 0.25); }
+  100% { transform: scale(1.04); box-shadow: 0 0 34px rgba(229, 202, 147, 0.45); }
+}
+
+.placeholder-text h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: #faf6f0;
+  margin-bottom: 0.4rem;
+}
+
+.placeholder-text p {
+  font-size: 0.875rem;
+  color: #cbbdc2;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.placeholder-text strong {
+  color: var(--accent-gold-light);
+  font-weight: 600;
+}
+
+/* Face Detection Target Crosshair Overlay */
+.face-target-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 220px;
+  height: 280px;
+  border: 2px dashed rgba(229, 202, 147, 0.35);
+  border-radius: 50% 50% 45% 45%;
+  pointer-events: none;
+  transition: var(--transition-normal);
+  z-index: 5;
+}
+
+.face-target-indicator.detected {
+  border-color: rgba(34, 197, 94, 0.65);
+  box-shadow: 0 0 18px rgba(34, 197, 94, 0.2);
+}
+
+/* Bottom Control Bar under Camera */
+.camera-footer {
+  padding: 0.85rem 1.35rem;
+  background: #fbf7f1;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.toggle-label input[type="checkbox"] {
+  accent-color: var(--accent-burgundy);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.footer-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.privacy-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.56rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: var(--transition-normal);
+}
+
+.btn-compact {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--accent-burgundy-dark) 100%);
+  color: #fffdf9;
+  border-color: rgba(197, 155, 87, 0.45);
+  box-shadow: 0 4px 14px rgba(123, 30, 50, 0.22);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-burgundy-light) 0%, var(--accent-burgundy) 100%);
+  box-shadow: 0 6px 20px rgba(123, 30, 50, 0.30);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  box-shadow: 0 2px 6px rgba(48, 28, 34, 0.04);
+}
+
+.btn-secondary:hover {
+  background: #fdf8ef;
+  border-color: var(--accent-gold-dark);
+  color: var(--accent-burgundy);
+}
+
+.btn-danger {
+  background: rgba(190, 18, 60, 0.09);
+  border-color: rgba(190, 18, 60, 0.35);
+  color: #9f1239;
+}
+
+.btn-danger:hover {
+  background: #be123c;
+  border-color: #be123c;
+  color: #ffffff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Right Column: Jewellery Selection Sidebar (VERTICAL SCROLL ONLY)
+   ========================================================================== */
+
+.sidebar-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.catalog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-card);
+  flex: 1;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.catalog-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-burgundy);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.catalog-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-gold-dark);
+}
+
+/* Category Navigation Tabs - Clean wrapped grid (NO left-to-right slide bar) */
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  overflow: visible;
+}
+
+.category-tab {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 0.48rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: var(--transition-fast);
+}
+
+.category-tab:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent-burgundy);
+  background: #fdf9f2;
+}
+
+.category-tab.active {
+  background: linear-gradient(135deg, var(--accent-burgundy) 0%, var(--accent-burgundy-dark) 100%);
+  border-color: var(--accent-burgundy);
+  color: #fffdf9;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(123, 30, 50, 0.22);
+}
+
+/* Grid of Items - Vertical Bar ONLY */
+.jewellery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 520px;
+  padding: 0.2rem 0.45rem 0.75rem 0.1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-gold) #f2ebe0;
+}
+
+.catalog-empty-state {
+  grid-column: 1 / -1;
+  padding: 1.25rem 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.jewellery-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jewellery-grid::-webkit-scrollbar-track {
+  background: #f2ebe0;
+  border-radius: 999px;
+}
+
+.jewellery-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--accent-gold-light), var(--accent-gold-dark));
+  border-radius: 999px;
+}
+
+.jewellery-grid::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-burgundy);
+}
+
+.jewellery-item-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  position: relative;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(48, 28, 34, 0.03);
+}
+
+.jewellery-item-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-gold-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.jewellery-item-card.selected {
+  border-color: var(--accent-burgundy);
+  background: linear-gradient(180deg, rgba(123, 30, 50, 0.05) 0%, #fffdf9 100%);
+  box-shadow: 0 0 0 1px var(--accent-burgundy), 0 8px 18px rgba(123, 30, 50, 0.12);
+}
+
+.jewellery-item-card.selected::after {
+  content: '✓ Active';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  background: var(--accent-burgundy);
+  color: #fffdf9;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(123, 30, 50, 0.25);
+}
+
+.item-thumb-wrapper {
+  width: 100%;
+  height: 102px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #ffffff 35%, #f5efe4 100%);
+  border: 1px solid rgba(197, 155, 87, 0.16);
+  border-radius: var(--radius-sm);
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.item-thumb-wrapper img,
+.item-thumb-wrapper svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 6px rgba(48, 28, 34, 0.14));
+  transition: transform var(--transition-fast);
+}
+
+.jewellery-item-card:hover .item-thumb-wrapper img {
+  transform: scale(1.07);
+}
+
+.item-info {
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.item-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-type {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-gold-dark);
+  text-transform: uppercase;
+  margin-top: 0.12rem;
+}
+
+/* ==========================================================================
+   Toast Notifications
+   ========================================================================== */
+
+.toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  z-index: 1000;
+}
+
+.toast {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-gold);
+  color: var(--text-primary);
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(48, 28, 34, 0.14);
+  animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.3s ease;
+}
+
+.toast.error {
+  border-left-color: var(--status-disconnected);
+}
+
+.toast.success {
+  border-left-color: var(--status-connected);
+}
+
+@keyframes slide-in {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
