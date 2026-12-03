@@ -1,0 +1,15 @@
+{
+  "name": "virtual-jewellery-system",
+  "version": "1.0.0",
+  "description": "Virtual Jewellery Wearable System with MediaPipe Face Tracking, Canvas AR Overlay, White Background Layer, and Arduino Display",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "@mediapipe/camera_utils": "^0.4.1675466862",
+    "@mediapipe/face_mesh": "^0.4.1633559619",
+    "@mediapipe/selfie_segmentation": "^0.1.1675465747"
+  }
+}
+
